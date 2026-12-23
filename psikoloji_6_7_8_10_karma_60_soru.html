@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psikolojiye Giriş (Ünite 6, 7, 8, 10) - Karma 60 Soru Final Testi</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --green: #16a34a;
+            --green-bg: rgba(22, 163, 74, 0.22);
+            --red: #dc2626;
+            --red-bg: rgba(220, 38, 38, 0.22);
+            --border: #334155;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            padding: 16px;
+            padding-bottom: 70px;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            padding: 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            margin-bottom: 16px;
+        }
+        header h1 {
+            font-size: 1.32rem;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+        header p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card);
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            position: sticky;
+            top: 8px;
+            z-index: 100;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .stat-group {
+            display: flex;
+            gap: 14px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+        .stat-correct { color: #4ade80; }
+        .stat-wrong { color: #f87171; }
+        .stat-total { color: var(--accent); }
+        .btn-reset {
+            background: #334155;
+            color: #fff;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .btn-reset:hover { background: #475569; }
+        .question-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+        .q-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            background: rgba(56, 189, 248, 0.16);
+            color: var(--accent);
+        }
+        .q-text {
+            font-size: 0.98rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .option-btn {
+            text-align: left;
+            background: #0f172a;
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 11px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            transition: all 0.15s;
+        }
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--accent);
+            background: #172554;
+        }
+        .option-btn:disabled { cursor: default; }
+        .opt-letter {
+            font-weight: 700;
+            color: var(--accent);
+            min-width: 22px;
+        }
+        .option-btn.correct {
+            background: var(--green-bg);
+            border-color: var(--green);
+            color: #4ade80;
+            font-weight: 600;
+        }
+        .option-btn.correct .opt-letter { color: #4ade80; }
+        .option-btn.wrong {
+            background: var(--red-bg);
+            border-color: var(--red);
+            color: #f87171;
+        }
+        .option-btn.wrong .opt-letter { color: #f87171; }
+        .expl-box {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.75);
+            border-left: 3px solid var(--accent);
+            font-size: 0.86rem;
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Psikolojiye Giriş (Ünite 6, 7, 8 &amp; 10) — Karma Final Testi</h1>
+        <p>Prof. Dr. Evrim Gülbetekin ders notlarından derlenmiş, tamamen karma sıralı, karışık şıklı (A–E) 60 akademik soru</p>
+    </header>
+
+    <div class="stats-bar">
+        <div class="stat-group">
+            <span class="stat-correct">Doğru: <span id="correctCount">0</span></span>
+            <span class="stat-wrong">Yanlış: <span id="wrongCount">0</span></span>
+            <span class="stat-total">Çözülen: <span id="answeredCount">0</span> / 60</span>
+        </div>
+        <button class="btn-reset" onclick="resetQuiz()">Sıfırla</button>
+    </div>
+
+    <div id="quizContainer"></div>
+</div>
+
+<script>
+const questions = [{"id": 1, "cat": "Ünite 6: Bilinç", "q": "Alkolün beyinde etkileme sırası aşağıdakilerden hangisinde doğru verilmiştir?", "opts": ["Önce medulla → sonra beyincik → en son frontal loblar", "Önce beyin sapı → sonra hipokampus → en son parietal lob", "Önce oksipital lob → sonra talamus → en son amigdala", "Tüm beyin bölgelerini ilk saniyede eşit düzeyde etkiler", "Önce frontal loblar → sonra beyincik ve orta beyin → en son omurilik ve medulla (beyin sapı)"], "ans": 4, "expl": "Önce yargı/karar verme (frontal), sonra denge (beyincik), en son solunum ve kalp atımı (medulla) etkilenir."}, {"id": 2, "cat": "Ünite 8: Duygular", "q": "Duygusal ifadelerde yüzün üst yarısı ve alt yarısı karşılaştırıldığında hangisi doğrudur?", "opts": ["Üst yarıyüz tamamen öğrenilmiş sosyal ifadelerden sorumludur.", "Üst yarıyüz gerçek duyguları daha çok yansıtır; alt yarıyüzle taklit yapmak daha kolaydır.", "Alt yarıyüz gerçek duyguları gizlemeyi imkansız kılar.", "Yalnızca kaşlar tamamen istemli ve sahte ifadeler üretir.", "Her iki yarıyüz de duyguları yansıtmada eşit oranda kontrol edilebilir."], "ans": 1, "expl": "Üst yarıyüzdeki gerçek duyguları gizlemek zordur; alt yarıyüz sosyal olarak taklit edilebilir."}, {"id": 3, "cat": "Ünite 10: Düşünce/Dil", "q": "Kavramların her bir nesne veya olay için ayrı bir zihinsel etiket oluşturma yükünü ortadan kaldırarak daha etkili düşünmemizi sağlamasına ne ad verilir?", "opts": ["İşleve takılma", "Bilişsel ekonomi", "Yukarıdan aşağıya işleme", "Zihinsel kurulum", "Deneme-yanılma"], "ans": 1, "expl": "Kavramlar ortak özellikleri gruplayarak zihinsel tasarruf yani bilişsel ekonomi sağlar."}, {"id": 4, "cat": "Ünite 7: Öğrenme", "q": "Geçmişte yaşadığımız bir olayı geçtiği zaman ve mekanla birlikte zihinde yeniden yapılandırarak hatırlamaya ne ad verilir?", "opts": ["Yeniden bütünleştirici hatırlama", "Tanıma", "Recall (Hatırlama)", "Duyusal çağırma", "Yeniden öğrenme"], "ans": 0, "expl": "Zaman/mekan bağlamını yeniden kurarak anıyı canlandırmak yeniden bütünleştirici hatırlamadır."}, {"id": 5, "cat": "Ünite 6: Bilinç", "q": "APA'ya göre madde bağımlılığı tanısı için en az 12 aylık dönemde 7 belirtinin görülmesi gerekir. Bir kişi tolerans ve yoksunluk belirtisi GÖSTERMİYOR ancak kaza ve iş sorunlarına rağmen alkol almaya devam ediyorsa bu durum nasıl adlandırılır?", "opts": ["Zorlayıcı tolerans", "Madde istismarı", "Plasebo etkisi", "Amfetamin psikozu", "Madde bağımlılığı"], "ans": 1, "expl": "Tolerans/yoksunluk olmadan ağır olumsuz sonuçlara rağmen kullanıma devam etmek 'madde istismarı'dır."}, {"id": 6, "cat": "Ünite 10: Düşünce/Dil", "q": "'var-ol-uş-çu-luk' veya 'psycho-logy' kelimelerindeki en küçük anlamlı yapı taşları aşağıdakilerden hangisidir?", "opts": ["Fonem", "İmge", "Morfem", "Prototip", "Sentaks"], "ans": 2, "expl": "En küçük anlamlı birimlere (kök ve ekler) morfem denir."}, {"id": 7, "cat": "Ünite 8: Güdüler", "q": "Bir davranışın başlatılmasını, belirli bir hedefe yöneltilmesini ve sürekliliğini sağlayan; yönü ve yoğunluğu belirleyen içsel harekete geçirici güç nedir?", "opts": ["Refleks", "Güdü", "Özendirici", "İçgüdü", "Dürtü"], "ans": 1, "expl": "Güdü organizmanın davranışını başlatan, yönlendiren ve sürdüren içsel güçtür."}, {"id": 8, "cat": "Ünite 7: Öğrenme", "q": "Noam Chomsky'nin insan yavrusunun her dili öğrenebilmesini doğuştan getirilen bir sinir sistemiyle açıklaması hangi kavramdır?", "opts": ["Otomatik süreç", "Babıldama taklidi", "Semantik dönüşüm", "Bilişsel ekonomi", "Dil öğrenme mekanizması"], "ans": 4, "expl": "Chomsky insanların doğuştan evrensel bir dil öğrenme mekanizmasına sahip olduğunu savunur."}, {"id": 9, "cat": "Ünite 8: Güdüler", "q": "Başarı güdüsü yüksek olan bireylerin ortak özellikleri arasında aşağıdakilerden hangisi YER ALMAZ?", "opts": ["Sosyal baskılara hemen boyun eğme eğiliminde olmaları", "İsteyerek sorumluluk alma eğiliminde olmaları", "Enerjik olmaları", "TAT (Tematik Algı Testi) ile ölçülebilmeleri", "Kendi koydukları yüksek standartlara ulaşmaya çalışmaları"], "ans": 0, "expl": "Başarı güdüsü yüksek kişiler sosyal baskılara hemen boyun eğmezler."}, {"id": 10, "cat": "Ünite 10: Düşünce/Dil", "q": "Albert Einstein'ın matematiksel formüllerle ifade ettiği kuralları 'gözünde canlandırma yetisiyle' ortaya atması düşüncenin hangi yapıtaşının önemini gösterir?", "opts": ["Fonem", "Algoritma", "İmge (duyusal yaşantının zihinsel temsili)", "Yüzey yapı", "Deneme-yanılma"], "ans": 2, "expl": "İmgeler sözel olmayan biçimde düşünmemizi sağlayan zihinsel temsillerdir."}, {"id": 11, "cat": "Ünite 7: Öğrenme", "q": "Bir telefon numarasını '0555 - 123 - 45 - 67' şeklinde parçalara ayırarak ezberlemek hangi çabalı kodlama stratejisidir?", "opts": ["İmgeleme", "Yeniden organize etme", "Tekrarlama", "Sistematik duyarsızlaştırma", "Ekoik depolama"], "ans": 1, "expl": "Malzemeyi anlamlı parçalara bölerek yeniden düzenlemek çabalı kodlama stratejisidir."}, {"id": 12, "cat": "Ünite 7: Öğrenme", "q": "İngilizce bildikten sonra Almanca öğrenen bir kişinin, yeni öğrendiği Almanca kelimeleri hatırlamaya çalışırken eski İngilizce kelimelerin araya girip hatırlamayı zorlaştırması nedir?", "opts": ["Geriye ket vurma (Retroactive Interference)", "Bellek izi bozulması", "Güdüsel unutma", "Bastırma", "İleriye ket vurma (Proactive Interference)"], "ans": 4, "expl": "Eski bilginin yeni bilginin hatırlanmasını bozması 'ileriye ket vurma'dır."}, {"id": 13, "cat": "Ünite 8: Duygular", "q": "Ekman'a göre kültürler arası olarak tanınan 6 evrensel yüz ifadesi arasında aşağıdakilerden hangisi YER ALMAZ?", "opts": ["İğrenme", "Kıskançlık", "Üzüntü", "Mutluluk", "Korku"], "ans": 1, "expl": "Ekman'ın 6 evrensel ifadesi: mutluluk, üzüntü, korku, şaşkınlık, iğrenme ve kızgınlıktır."}, {"id": 14, "cat": "Ünite 10: Düşünce/Dil", "q": "Noam Chomsky'ye göre bir cümlenin belirli sözcük ve eklerden oluşan biçimi ile içerdiği anlam sırasıyla hangi kavramlardır?", "opts": ["Derin yapı – Yüzey yapı", "Prototip – Çekirdek", "Semantik – Sentaks", "Fonem – Morfem", "Yüzey yapı – Derin yapı"], "ans": 4, "expl": "Yüzey yapı kelimeler/ekler, derin yapı ise cümlenin taşıdığı anlamdır; geçiş 'dönüşüm' olarak adlandırılır."}, {"id": 15, "cat": "Ünite 8: Güdüler", "q": "Yeterli besin alınıp yiyecek ince bağırsağa ulaştığında beyne 'doydum' mesajı nasıl iletilir?", "opts": ["İnce bağırsaktan kana tokluk merkezini uyaran bir hormon salınır.", "Mide tamamen kasılarak açlık merkezini yıkar.", "Amigdala talamusu kapatarak tüm duyuları durdurur.", "Kandaki glikoz oranı hızla sıfıra düşer.", "Böbreküstü bezleri adrenalin salgılayarak yutmayı durdurur."], "ans": 0, "expl": "Kandaki glikoz artışı, mide sinir uçları ve ince bağırsaktan salınan tokluk hormonu beyne doyma sinyali gönderir."}, {"id": 16, "cat": "Ünite 7: Öğrenme", "q": "Sınav sonuçlarının ne zaman açıklanacağını bilmeyen bir öğrencinin bazen 2, bazen 3, bazen 5 dakika arayla sisteme girip kontrol etmesi hangi pekiştirme tarifesidir?", "opts": ["Değişken oranlı pekiştirme", "Değişken zamanlı (aralıklı) pekiştirme", "Sabit oranlı pekiştirme", "Sürekli pekiştirme", "Sabit zamanlı pekiştirme"], "ans": 1, "expl": "Zaman aralıkları değişken olarak belirlendiği için değişken zamanlı (aralıklı) pekiştirme örneğidir."}, {"id": 17, "cat": "Ünite 6: Bilinç", "q": "Yüksek miktarda düzenli alındığında şizofreniye benzer sanrılar, varsanılar ve paranoya ('psikoz') ortaya çıkaran stimülan madde grubu hangisidir?", "opts": ["Opiatlar", "Trankilizanlar", "Barbitüratlar", "Kafein", "Amfetaminler"], "ans": 4, "expl": "Yüksek doz amfetamin kullanımı 'amfetamin psikozu' adı verilen şizofreni benzeri tabloya yol açar."}, {"id": 18, "cat": "Ünite 7: Öğrenme", "q": "Kısa ve uzun süreli belleğin beynin farklı bölgeleriyle ilişkili olduğunu gösteren klinik tablo aşağıdakilerden hangisidir?", "opts": ["Hipokampus hasarının sadece işitme duyusunu bozması", "Ekoik belleğin kalıcı olarak 1 saate uzaması", "Kısa süreli bellek uzamının 7±2 yerine 50 birime çıkması", "Tüm amnezi hastalarının hem kısa hem uzun süreli belleği aynı anda kaybetmesi", "Medial temporal lob amnezisi hastalarının kısa süreli bellekte sorun yaşamayıp yeni uzun süreli anı kaydedememesi"], "ans": 4, "expl": "H.M. vakasında görüldüğü gibi hipokampus/medial temporal hasarı yeni uzun süreli kayıtları engellerken kısa süreli belleği korur."}, {"id": 19, "cat": "Ünite 7: Öğrenme", "q": "Bir davranışın U-O-D (Uyarıcı – Organizma – Davranış) formülüyle açıklanması, U-D (Uyarıcı – Davranış) formülünden hangi temel noktada ayrılır?", "opts": ["Cezanın pekiştirmeden daha etkili olduğunu öne sürmesiyle", "Reflekslerin sadece omurilikte oluştuğunu savunmasıyla", "İçgüdüsel davranışları öğrenme saymasıyla", "Yalnızca klasik koşullamayı temel almasıyla", "Uyarıcının algılanmasında organizmanın bilişsel süreçlerinin etkili olduğunu kabul etmesiyle"], "ans": 4, "expl": "U-O-D bilişsel yaklaşımı ifade eder; araya organizmanın yorumlama ve bilişsel süzgeci girer."}, {"id": 20, "cat": "Ünite 6: Bilinç", "q": "Bir hastanın uyku laboratuvarında yapılan EEG kaydında kalp atım hızı ve kan basıncı en düşük seviyededir, iskelet kasları dinlenmektedir ve çok yavaş delta dalgaları baskındır. Hasta bu evreden uyandırıldığında aşağıdaki durumlardan hangisi en olasıdır?", "opts": ["İskelet kasları göz kasları hariç tamamen felçlidir.", "Kişi %80-85 oranında canlı ve duygusal rüya gördüğünü söyler.", "EEG'de 12-16 Hz'lik dikensi dalgalar baskındır.", "Uykunun en yüzeysel evresidir ve kolayca uyanır.", "Zor uyanır; genç yetişkinlerde bu evre 15-20 dakikalık parçalar halinde görülür ve uykusuzlukta ilk telafi edilen evredir."], "ans": 4, "expl": "Tanımlanan evre Evre 4 (delta) uykusudur; en derin uykudur, yaşla azalır ve uykusuz kalındığında ilk telafi edilir."}, {"id": 21, "cat": "Ünite 6: Bilinç", "q": "Bir araştırmacı, bireyin kendi içsel yaşantılarını dışarıdan gözlenemese de rapor etmesini sağlamak yerine yalnızca deney ortamındaki sözel ve fiziksel tepkileri kaydetmektedir. Bu tutum, 20. yüzyıl başında rüya ve hipnoz gibi olguları psikolojinin dışına iten hangi yaklaşımın devamıdır?", "opts": ["Singer'ın düş kurma kuramı", "Wundt'un içebakışçı yaklaşımı", "Freud'un psikanalitik yaklaşımı", "Newberg'in nöroteolojik yaklaşımı", "Watson'ın davranışçı yaklaşımı"], "ans": 4, "expl": "Watson gibi davranışçılar öznel içebakış yerine herkese açık, gözlenebilir sözel tepkilere odaklandıkları için rüya, hipnoz ve meditasyonla ilgilenmemişlerdir."}, {"id": 22, "cat": "Ünite 7: Öğrenme", "q": "Watson'ın (1920) fobi öğrenme deneyinde küçük çocuğa başlangıçta sevdiği fare yüksek gürültüyle birlikte sunulmuş ve çocuk fareden korkmaya başlamıştır. Bu süreçte 'gürültü' hangi kavramdır?", "opts": ["Koşullu Uyarıcı (CS)", "İkincil pekiştireç", "Koşullu Tepki (CR)", "Ayırt edici uyarıcı", "Koşulsuz Uyarıcı (US)"], "ans": 4, "expl": "Gürültü doğuştan/refleksif olarak korku tepkisi çıkardığı için Koşulsuz Uyarıcıdır (US)."}, {"id": 23, "cat": "Ünite 6: Bilinç", "q": "Hilgard'ın Stanford Yatkınlık Ölçeği bulgularına göre deneklerin yaklaşık yüzde kaçı anestezi etkisini de içeren DERİN hipnoza girebilmektedir?", "opts": ["%10'u", "%25'i", "%75'i", "%5'i", "%50'si"], "ans": 1, "expl": "Hilgard'a göre %10'u hiç girmez, %25'i derin hipnoza girer, %5-10'u ise varsanı görebilir."}, {"id": 24, "cat": "Ünite 6: Bilinç", "q": "Eroin kullanımına devam edildiğinde vücutta hangi fizyolojik değişim 'tolerans mekanizmasını' oluşturur?", "opts": ["Vücuttaki dopamin reseptörleri tamamen yok olur.", "Afyon türevleri endorfin reseptörlerine bağlandığından doğal endorfin üretimi düşer ve daha yüksek doz gerekir.", "GABA üretimi iki katına çıkarak solunumu hızlandırır.", "Mideden salınan alkol enzimi hızla artar.", "Hücre içi potasyum pompaları kalıcı olarak kilitlenir."], "ans": 1, "expl": "Eroin moleküler olarak endorfinlere benzer; sürekli alımda doğal endorfin üretimi azaldığı için tolerans gelişir."}, {"id": 25, "cat": "Ünite 8: Güdüler", "q": "Saldırganlık üzerine yapılan deneysel çalışmalarda, saldırgan bir modelin televizyonda veya filmde cezalandırılsa BİLE izlenmesi hangi sonucu doğurmuştur?", "opts": ["Ödüllendirilen modelle kıyaslandığında hiçbir etki görülmemiştir.", "Yalnızca kadın izleyicilerde saldırganlık artmıştır.", "Hiç izlemeyen gruba göre izleyicilerde saldırgan davranışlarda artış olmuştur.", "İzleyicilerde yalnızca uyku hali oluşmuştur.", "Cezalandırıldığı için saldırganlık tamamen sıfırlanmıştır."], "ans": 2, "expl": "Model cezalandırılsa da ödüllendirilse de saldırgan içeriği izlemeyen gruba göre saldırganlık artmıştır."}, {"id": 26, "cat": "Ünite 6: Bilinç", "q": "Andrew Newberg'in Budist rahipler ve Fransisken rahibeler üzerinde yaptığı SPECT görüntüleme çalışmalarında, meditasyon/dua sırasında hangi iki beyin bölgesinde zıt yönlü aktivite değişimi saptanmıştır?", "opts": ["Frontal kortekste artış, parietal lobun bazı alanlarında azalma", "Parietal lobda artış, frontal kortekste azalma", "Amigdalada artış, talamusta azalma", "Temporal lobda artış, medullada azalma", "Oksipital lobda artış, hipokampüste azalma"], "ans": 0, "expl": "Frontal korteks (dikkat) artarken parietal lobdaki (yönelim) azalma zaman ve mekansızlık hissini açıklar."}, {"id": 27, "cat": "Ünite 6: Bilinç", "q": "Gece boyunca uykusuzluktan (insomniya) yakınan bir kişinin uyku laboratuvarında gerçekte sadece 30 dakika uyku kaybı yaşadığı görülmüştür. Ders notlarına göre insomniyaya ilişkin bu bulgu neyi gösterir?", "opts": ["İnsomniyanın yalnızca yapısal solunum yolu tıkanıklığından kaynaklandığını", "İnsomniyanın genetik geçişli bir REM atağı olduğunu", "Hastaların uyku kaybını olduğundan fazla değerlendirdiğini ve uyuyamadıkları düşüncesine takılmalarının rol oynadığını", "Ilık sütte bulunan triptofanın uykusuzluğu artırdığını", "Yetişkinlerin aslında günde en fazla 4 saat uykuya ihtiyaç duyduğunu"], "ans": 2, "expl": "Araştırmalar insomniyadan yakınanların uyku kaybını abarttığını ve kaygılı düşüncelerin sorunu beslediğini göstermiştir."}, {"id": 28, "cat": "Ünite 7: Öğrenme", "q": "Primatlarda zihinsel temsiller üzerine yapılan araştırmalarda şempanzeler aşağıdaki ilişkilerden hangisini öğrenebilmiş, hangisini öğrenememiştir?", "opts": ["Yalnızca klasik koşullama yapabilmişlerdir.", "Kesilmiş kağıt ve makas ilişkisini öğrenebilmiş, kesilmemiş kağıt ve makas ilişkisini öğrenememiştir.", "Kesilmemiş kağıt ve makas ilişkisini öğrenmiş, kesilmiş olanı öğrenememişlerdir.", "Soyut kavramları hiç öğrenememişlerdir.", "Elma ve kağıt arasındaki farkı ayırt edememişlerdir."], "ans": 1, "expl": "Ders notlarında primatların kesilmiş kağıt-makas neden-sonuç ilişkisini kavradığı vurgulanır."}, {"id": 29, "cat": "Ünite 7: Öğrenme", "q": "Tolman'ın yer öğrenmesi (bilişsel harita) yaklaşımının sinirbilimsel karşılığı olarak hipokampüste yalnızca hayvan belirli bir konumdayken ateşlenen hücrelere ne ad verilir?", "opts": ["Oligodendrositler", "Tüy hücreleri", "Koni hücreleri", "Çubuk hücreleri", "Yer hücreleri (Place cells)"], "ans": 4, "expl": "Hipokampüsteki yer hücreleri her biri tek bir uzamsal alıcı alana (konuma) en yüksek tepkiyi verir."}, {"id": 30, "cat": "Ünite 10: Düşünce/Dil", "q": "Bir kavramı oluşturan nesnelerin (örn. penguenin uçamasa da tüy ve kanat özellikleri nedeniyle kuş sayılması) kategoriye aidiyetini ne belirler?", "opts": ["İşleve takılma", "Algoritmik zorunluluk", "Kategori üyeliği derecesi (tipiklik)", "Beyin fırtınası", "Sentaks kuralı"], "ans": 2, "expl": "Doğal kategoriler bulanıktır; üyelik eldeki verilerle en olası ve uyumlu olana göre belirlenir."}, {"id": 31, "cat": "Ünite 7: Öğrenme", "q": "Çocuklarda dil gelişiminde 8-9. aydan itibaren hangi dilin konuşulduğunun anlaşılır hale gelmesi ve 2 yaş civarında gramer olmadan isim+fiil ('Baba gel') kurulması sırasıyla hangi evrelerde gerçekleşir?", "opts": ["Morfem evresi – Sentaks evresi", "Tek kelime evresi – Chomsky evresi", "Babıldama sonu – İki kelime evresi", "Tek kelime evresi – İki kelime evresi", "Babıldama – Tek kelime evresi"], "ans": 2, "expl": "Babıldama 8-9. ayda ana dile özelleşir; 2 yaş civarında ise 'Baba gel' gibi iki kelimeli cümleler kurulur."}, {"id": 32, "cat": "Ünite 10: Düşünce/Dil", "q": "Bir dönem ödevini 'konu seçme → araştırma → not tutma → yazma' şeklinde küçük ve yönetilebilir adımlara bölmek hangi kestirme stratejidir?", "opts": ["Geriye doğru çalışma", "Algoritma", "Ara hedefler", "Tepeye tırmanma", "Deneme-yanılma"], "ans": 2, "expl": "Büyük bir problemi çözülebilir alt parçalara ayırmak 'ara hedefler' yöntemidir."}, {"id": 33, "cat": "Ünite 7: Öğrenme", "q": "Thorndike'ın kediler ve bulmaca kutusu deneyi sonucunda ortaya koyduğu ve olumlu sonuç doğuran tepkilerin seçildiğini belirten ilke nedir?", "opts": ["Weber Yasası", "Etki Yasası", "Yerkes-Dodson Yasası", "Hep ya da Hiç İlkesi", "Üç Hal Yasası"], "ans": 1, "expl": "Etki yasasına göre deneme-yanılma sürecinde hoş/olumlu sonuç veren davranışlar pekişerek kalıcılaşır."}, {"id": 34, "cat": "Ünite 8: Duygular", "q": "Zajonc'un duygu kuramında öne sürdüğü 'duygusal sistem anında tepki verir' görüşünün nörobiyolojik yolu hangisidir?", "opts": ["Sadece omurilikten geçen refleks yayı", "Yavaş üst yol: Uyarıcının prefrontal kortekste saatlerce analiz edilmesi", "Gözden beyinciğe giden denge yolu", "Hızlı alt yol: Uyarıcının talamustan doğrudan amigdalaya gitmesi", "Koku soğanından medullaya giden otonom yol"], "ans": 3, "expl": "Zajonc duyguların bilişlerden önce geldiğini söyler; hızlı alt yol talamus -> amigdala bağlantısıdır."}, {"id": 35, "cat": "Ünite 8: Duygular", "q": "Schachter'in bilişsel duygu kuramına göre genel bir uyarılma halinin hangi duygu olarak adlandırılacağını ne belirler?", "opts": ["Çevreden gelen ipuçlarının zihin tarafından yorumlanması ve etiketlenmesi", "Sadece doğuştan gelen 8 temel duygu çemberi", "Yüz kaslarının kasılmasından bağımsız olarak beyin sapı sinyali", "Yalnızca kalp atış hızının dakikada 120'yi geçmesi", "Omurilik hasarının bulunup bulunmaması"], "ans": 0, "expl": "Schachter'e göre fizyolojik uyarılma geneldir; çevresel ipuçları yorumlanarak duygu etiketlenir."}, {"id": 36, "cat": "Ünite 8: Güdüler", "q": "Vücut ısısının belirli sınırlar içinde tutulmasında (beyin ısısı 10 derece düşerse bilinç kaybı, 10 derece artarsa ölüm) hipotalamusun hangi bölümü görevlidir?", "opts": ["Pons bağlantıları", "Lateral çekirdekleri", "Ventromedial çekirdekleri", "Optik kiyazma", "Ön bölümleri"], "ans": 4, "expl": "Ders notlarında vücut ısısı dengesinden (homeostasis) hipotalamusun ön bölümlerinin sorumlu olduğu belirtilir."}, {"id": 37, "cat": "Ünite 8: Güdüler", "q": "Örümceklerin ağ örmesi ve sincapların yiyecek saklaması gibi kuşaktan kuşağa değişmeden geçen, esnek olmayan, basmakalıp ve türe özgü davranışlara ne ad verilir?", "opts": ["Özendirici", "Öğrenilmiş güdü", "Birincil pekiştireç", "Duygusal tepki", "İçgüdü"], "ans": 4, "expl": "İçgüdüler doğuştan gelen, türe özgü ve esnek olmayan davranış kalıplarıdır."}, {"id": 38, "cat": "Ünite 10: Düşünce/Dil", "q": "Bir pilotun inişe geçerken uçağın azami hızını anında hatırlaması hangi problem çözme stratejisidir?", "opts": ["Iraksak düşünme", "Ara hedefler", "Algoritma", "Bilgiyi geri getirme", "Tepeye tırmanma"], "ans": 3, "expl": "Uzun süreli bellekten hazır bilginin anında çağrılması kritik anlarda kullanılan bilgiyi geri getirme stratejisidir."}, {"id": 39, "cat": "Ünite 10: Düşünce/Dil", "q": "Ders notlarına göre çift dilli eğitimin (iki dil konuşan çocuklarda) bilişsel gelişim üzerindeki etkisi nedir?", "opts": ["Prototip oluşturma yeteneğini tamamen yok etmiştir.", "Konuşma gecikmesine ve kalıcı afaziye yol açtığı bulunmuştur.", "Problem çözmede sadece deneme-yanılmaya zorlamıştır.", "Bilişsel becerileri ve genel akademik başarıyı artırdığı gözlenmiştir.", "Yalnızca fonem sayısını düşürmüştür."], "ans": 3, "expl": "Çift dil konuşan çocukların bilişsel becerilerinin daha gelişmiş olduğu belirtilir."}, {"id": 40, "cat": "Ünite 8: Duygular", "q": "Araştırmalara göre kadınların öfkelerini daha çok içe, erkeklerin ise dışa yansıtma eğilimi taşıması hangi klinik sonuçla ilişkilendirilmiştir?", "opts": ["Kadınlarda otonom uyarılmanın hiç gerçekleşmemesiyle", "Erkeklerin sözel olmayan ipuçlarını kadınlardan daha iyi okumasıyla", "Şizofreninin sadece erkeklerde görülmesiyle", "Empati yeteneğinin yaşla birlikte azalmasıyla", "Depresyonun kadınlarda daha sık gözlenmesiyle"], "ans": 4, "expl": "Kadınların öfkeyi içe yöneltme eğilimi depresyon oranlarının kadınlarda daha yüksek olmasıyla ilişkilendirilir."}, {"id": 41, "cat": "Ünite 7: Öğrenme", "q": "Bir babanın, odasını toplamayan çocuğunun bilgisayarını 1 hafta elinden alması (ortamdan hoş bir uyarıcının eksiltilmesiyle davranışın azaltılması) aşağıdakilerden hangisidir?", "opts": ["1. Tip Ceza", "Olumlu Pekiştirme", "Olumsuz Pekiştirme", "Sönme", "2. Tip Ceza"], "ans": 4, "expl": "Davranış azalıyor ve ortamdan uyarıcı eksiliyorsa (-U) bu 2. Tip Cezadır."}, {"id": 42, "cat": "Ünite 6: Bilinç", "q": "Pulaski ve Singer'ın düş kurma (daydreaming) üzerine görüşleri karşılaştırıldığında aşağıdakilerden hangisi DOĞRUDUR?", "opts": ["Pulaski düş kurmanın saldırganlığı artırdığını öne sürer.", "Her ikisi de düş kurmanın yalnızca bastırılmış cinsel dürtülerden kaynaklandığını savunur.", "Her ikisi de düş kurmanın sadece yüksek kaygılı kişilerde görüldüğünü belirtir.", "Pulaski yaratıcı beceriler ve içsel gerginliği azaltmayı; Singer ise bilginin yeniden şekillendirilmesini vurgular.", "Singer düş kurmayı patolojik bir dissosiasyon olarak görür."], "ans": 3, "expl": "Pulaski dayanıklılık ve gerginliği azaltmaya, Singer ise edinilen bilginin daha kullanışlı biçimde yeniden örgütlenmesine dikkat çeker."}, {"id": 43, "cat": "Ünite 7: Öğrenme", "q": "Oranlı ve zamanlı (aralıklı) pekiştirme tarifeleri karşılaştırıldığında ders notlarına göre aşağıdakilerden hangisi DOĞRUDUR?", "opts": ["Değişken oranlı pekiştirme doğada en az görülen tarifedir.", "Sabit zamanlı pekiştirmede tepki sayısı esastır.", "Sabit oranlı pekiştirme sönmeye karşı en dirençli tarifedir.", "Zamanlı pekiştirme organizmayı her zaman daha çok çalıştırır.", "Oranlı pekiştirme zamanlıya göre daha etkilidir; sabit oranlı pekiştirmede sönme daha çabuk olur."], "ans": 4, "expl": "Bir organizmayı çok çalıştırmak istiyorsak oranlı pekiştirme kullanılır; sabit oranlıda sönme çabuk gerçekleşir."}, {"id": 44, "cat": "Ünite 6: Bilinç", "q": "Günlük yaşamda araba kullanmak gibi bir beceri otomatikleştikten sonra kişi aynı anda yanındakiyle sohbet edebilmektedir. Bu durum, bilincin hangi işlevsel özelliğiyle en iyi açıklanır?", "opts": ["Dissosiyatif kimlik bozukluğunun başlangıcı olması", "REM telafisinin uyanıkken devreye girmesi", "Otomatik süreçlerde denetimin sürmesi ancak bilinçli dikkatten ayrılması", "Bilinç öncesi anıların tamamen silinmesi", "Hipnotik telkin edilebilirliğin artması"], "ans": 2, "expl": "Otomatik süreçler bir kez öğrenildiğinde dikkati gerektirmez; denetim devam eder fakat bilinç başka bir konuya odaklanabilir."}, {"id": 45, "cat": "Ünite 10: Düşünce/Dil", "q": "100 TL ile markete gidip aldığınız ilk ürünün fiyatını toplamdan düşerek kalan bütçeyle hesaba devam etmek hangi stratejidir?", "opts": ["Ara hedefler", "Tepeye tırmanma", "Zihinsel kurulum", "Geriye doğru çalışma", "Algoritma"], "ans": 3, "expl": "Hedeften başlayıp başlangıç/verilenlere doğru ilerlemek geriye doğru çalışmadır."}, {"id": 46, "cat": "Ünite 7: Öğrenme", "q": "Klasik koşullamada organizmanın orijinal koşullu uyarıcıya benzeyen diğer uyarıcılara da aynı tepkiyi vermesi ile sadece orijinal uyarıcıya tepki vermesi sırasıyla hangi kavramlardır?", "opts": ["Kaçma – Kaçınma", "Sönme – Kendiliğinden geri gelme", "Alışma – Duyarsızlaşma", "Kodlama – Depolama", "Genelleme – Ayırt etme"], "ans": 4, "expl": "Benzer uyarıcılara aynı tepki 'genelleme', yalnızca özgül uyarıcıya tepki 'ayırt etme'dir."}, {"id": 47, "cat": "Ünite 8: Duygular", "q": "fMRI çalışmalarına göre (Adolphs ve ark., 2012) yüzdeki duyguların tanınmasında aktive olan beyin bölgeleri arasında hangisi vardır ve prosopagnozyada duygu tanıma nasıldır?", "opts": ["Sadece oksipital lob aktive olur; prosopagnozyada tüm duygular kaybolur.", "Sadece Broca alanı aktive olur; konuşma durur.", "Amigdala, ventromedial prefrontal korteks, insula aktive olur; prosopagnozyada yüz ifadesi tanıma bozulmaz.", "Beyincik ve medulla aktive olur; hasta sadece korkuyu tanır.", "Yalnızca sol hemisfer aktive olur; yüz ifadesi tamamen silinir."], "ans": 2, "expl": "Sağ yarıküre duygu tanımada baskındır ve prosopagnozyalı (yüz körü) bireyler yüz ifadelerini tanıyabilir."}, {"id": 48, "cat": "Ünite 10: Düşünce/Dil", "q": "Bir problemin çözümünde '7. Abbasi Halifesinin adı nedir?' (Abdullah Memun) gibi soruların asla çözülemeyeceği yöntem hangisidir?", "opts": ["Deneme-yanılma", "Görselleştirme", "Algoritma", "Bilgiyi geri getirme", "Ara hedefler"], "ans": 0, "expl": "Sınırlı seçenek yoksa (bilgi soruları gibi) deneme-yanılma yöntemiyle çözüm üretilemez."}, {"id": 49, "cat": "Ünite 6: Bilinç", "q": "Telepatik iletişimi test etmek amacıyla alıcının ses yalıtımlı odada, kırmızı ışık ve radyo parazitine benzer ses eşliğinde tutulduğu deneysel prosedür hangisidir?", "opts": ["Skinner kutusu", "Ganzfeld prosedürü", "Sistematik duyarsızlaştırma", "Çift-körlemesine yöntem", "Stanford ölçeği"], "ans": 1, "expl": "Ganzfeld ('mutlak alan') prosedürü parapsikolojide telepati iddialarını test etmek için kullanılır."}, {"id": 50, "cat": "Ünite 6: Bilinç", "q": "Winson'un rüya kuramını destekleyen en güçlü deneysel bulgu aşağıdakilerden hangisidir?", "opts": ["Beyin sapından gelen sinyallerin sinaptik ağları temizleyip anıları silmesi", "REM sırasında protein sentezinin NREM'den hızlı olması ve REM engellendiğinde yeni öğrenilen belleğin bozulması", "Şizofren bireylerde REM telafisinin normalden üç kat fazla olması", "Alkolün REM uykusu süresini belirgin biçimde artırması", "Rüya içeriğinin sadece kardeş kıskançlığı gibi gizil arzulardan oluşması"], "ans": 1, "expl": "Winson, yaşamsal öneme sahip bilgilerin bellekte güçlendirilmesi için REM uykusunda yeniden işlendiğini savunur."}, {"id": 51, "cat": "Ünite 10: Düşünce/Dil", "q": "'geldi' sözcüğündeki '-di' ekinin eylemin geçmiş zamanda yapıldığını ifade ettiğini bilmemiz dilbilgisinin hangi bileşenidir?", "opts": ["İmge", "Fonem", "Semantik (Anlambilim)", "Prototip", "Sentaks (Söz dizimi)"], "ans": 2, "expl": "Morfemlere anlam yükleme kuralları semantiğin konusudur."}, {"id": 52, "cat": "Ünite 6: Bilinç", "q": "Beş yaşındaki bir çocuk gece aniden çığlıklar atarak yatağında oturmuş, ailesinin sakinleştirme çabalarını reddetmiş ve sabah uyandığında olayı hiç hatırlamamıştır. Bu tablo neden bir 'kabus' değildir?", "opts": ["Kabuslar Evre 4'te görülür ve çığlık atmaya yol açmaz.", "Uyku terörü narkolepsinin bir alt türüdür.", "Uyku terörü NREM Evre 3-4'te ortaya çıkar ve sabah hatırlanmaz; kabus ise hatırlanır.", "Uyku terörü yalnızca yetişkinlerde epilepsiye bağlı görülür.", "Kabus gören çocuklar sabah hiçbir duygu hissetmezler."], "ans": 2, "expl": "Uyku terörü (Night Terrors) NREM 3-4'te görülür ve en belirgin özelliği sabah hatırlanmamasıdır."}, {"id": 53, "cat": "Ünite 10: Düşünce/Dil", "q": "Bir fikri karşıya iletmek istediğimizde önce düşünceyle başlayıp sonra sözcükleri seçip en son sesleri çıkarmamız hangi işleme sürecidir?", "opts": ["Görselleştirme", "Klasik koşullama", "Geriye doğru çalışma", "Aşağıdan yukarıya işleme süreci", "Yukarıdan aşağıya işleme süreci"], "ans": 4, "expl": "Düşünceden sese gidiş yukarıdan aşağıya; duyulan sesten anlama gidiş ise aşağıdan yukarıya işlemedir."}, {"id": 54, "cat": "Ünite 10: Düşünce/Dil", "q": "Çocuklarda 'hırsız' kavramı incelendiğinde 10 yaşından küçük çocukların 'sinsi, sakallı, tehlikeli erkek' gibi bir imgeye takılmaları hangi ayrımın henüz tam öğrenilmediğini gösterir?", "opts": ["Sentaksın semantikten önemsiz olduğu", "Morfemlerin fonemlerden küçük olduğu", "Çekirdeğin (özün) prototipten daha iyi bir kavram üyeliği göstergesi olduğu", "Doğal kategorilerin matematiksel olarak keskin sınırları olduğu", "Prototipin her zaman çekirdekten üstün olduğu"], "ans": 2, "expl": "Hırsızın çekirdeği 'başkasına ait olanı geri vermeden alan kişi'dir; çocuklar prototipe takılırlar."}, {"id": 55, "cat": "Ünite 10: Düşünce/Dil", "q": "Ne istemediğinizi ne istediğinizden daha iyi bildiğiniz durumlarda (ör. ev veya bölüm seçerken) hangi etkili problem çözme tekniği kullanılır?", "opts": ["İmgeleme", "Beyin fırtınası", "Eleme taktiği", "Görselleştirme", "Algoritma"], "ans": 2, "expl": "İstenmeyen seçenekleri ayıklamak 'eleme taktiği'dir."}, {"id": 56, "cat": "Ünite 6: Bilinç", "q": "Beyin sapında lezyon oluşturulan kedilerin REM uykusu sırasında hareket ettiklerinin gözlemlenmesi, normal şartlarda REM uykusu ile ilgili hangi gerçeği kanıtlar?", "opts": ["Delta dalgalarının kas felcine yol açtığını", "REM uykusunda görme ve yürüme merkezlerinin tamamen kapalı olduğunu", "Normalde beyin sapı mekanizmalarının REM sırasında iskelet kaslarını inhibe ederek hareketi engellediğini", "Uyurgezerliğin yalnızca REM evresinde ortaya çıktığını", "Kedi beyninde NREM evrelerinin bulunmadığını"], "ans": 2, "expl": "REM'de yürüme ve görme merkezleri aktiftir; normalde iskelet kasları inhibe edildiği için hareket etmeyiz."}, {"id": 57, "cat": "Ünite 10: Düşünce/Dil", "q": "Bir problemi bir süre çözemediğinizde ara verip düşünmemek ve daha sonra farklı bir bakış açısıyla yeniden dönmek hangi süreçte önerilen bir stratejidir?", "opts": ["Klasik koşullama", "Yukarıdan aşağıya okuma", "Algoritmik işlemleme", "Yaratıcı problem çözme (Iraksak düşünme)", "Sabit oranlı pekiştirme"], "ans": 3, "expl": "Yaratıcı problem çözmede ara verip farklı bir açıyla dönmek ve erken yargılamadan kaçınmak etkilidir."}, {"id": 58, "cat": "Ünite 8: Güdüler", "q": "Açlık duygumuz olmasa bile fırının önünden geçerken gelen taze ekmek kokusunun yemek yeme isteğimizi tetiklemesi hangi kavramla açıklanır?", "opts": ["Homeostazis", "İçgüdü", "Dürtü azalması", "Özendirici", "Gereksinim"], "ans": 3, "expl": "Çevresel bir uyarıcının (koku, görüntü, saat) ihtiyacı hatırlatarak güdü yaratması özendiricidir."}, {"id": 59, "cat": "Ünite 8: Güdüler", "q": "Oynak el ve ayak parmakları olan memelilere özgü 'kurcalama' güdüsü (tesbih çekmek, kalemle oynamak) ders notlarına göre hangi iki ihtiyaca bağlanır?", "opts": ["Başarı ve güç kazanma", "Açlık ve susuzluk", "Cinsellik ve üreme", "Dokunarak anlama gereksinimi ve sakinleşme gereksinimi", "Saldırganlık ve kaçma"], "ans": 3, "expl": "Kurcalama davranışı hem çevreyi dokunarak anlama hem de sakinleşme gereksinimine hizmet eder."}, {"id": 60, "cat": "Ünite 8: Duygular", "q": "Yalan söylemeyi ayırt etmede psikiyatrist, hakim, emniyet görevlisi, yalan makinesi uzmanı ve Gizli Servis Üyeleri karşılaştırıldığında şansın üzerinde başarı gösteren tek grup hangisidir?", "opts": ["Yalan makinesi uzmanları", "Psikiyatristler", "Gizli Servis Üyeleri", "Emniyet görevlileri", "Hakimler"], "ans": 2, "expl": "Ders notlarında yalnızca Gizli Servis Üyelerinin şans düzeyinin üzerinde ayırt edebildiği belirtilir."}];
+const letters = ["A", "B", "C", "D", "E"];
+let userAnswers = {};
+
+function renderQuiz() {
+    const container = document.getElementById("quizContainer");
+    container.innerHTML = "";
+
+    questions.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+
+        const badge = document.createElement("div");
+        badge.className = "q-badge";
+        badge.innerText = `${item.id}. Soru • ${item.cat}`;
+        card.appendChild(badge);
+
+        const qText = document.createElement("div");
+        qText.className = "q-text";
+        qText.innerText = item.q;
+        card.appendChild(qText);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "options";
+
+        const alreadyAnswered = userAnswers.hasOwnProperty(item.id);
+        const selectedOpt = userAnswers[item.id];
+
+        item.opts.forEach((optText, optIdx) => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            btn.innerHTML = `<span class="opt-letter">${letters[optIdx]})</span> <span>${optText}</span>`;
+
+            if (alreadyAnswered) {
+                btn.disabled = true;
+                if (optIdx === item.ans) {
+                    btn.classList.add("correct");
+                } else if (optIdx === selectedOpt && optIdx !== item.ans) {
+                    btn.classList.add("wrong");
+                }
+            } else {
+                btn.onclick = () => {
+                    userAnswers[item.id] = optIdx;
+                    renderQuiz();
+                };
+            }
+            optsDiv.appendChild(btn);
+        });
+
+        card.appendChild(optsDiv);
+
+        if (alreadyAnswered) {
+            const expl = document.createElement("div");
+            expl.className = "expl-box";
+            expl.innerHTML = `<strong>Açıklama (${letters[item.ans]}):</strong> ${item.expl}`;
+            card.appendChild(expl);
+        }
+
+        container.appendChild(card);
+    });
+
+    updateStats();
+}
+
+function updateStats() {
+    let correct = 0, wrong = 0, answered = 0;
+    questions.forEach(item => {
+        if (userAnswers.hasOwnProperty(item.id)) {
+            answered++;
+            if (userAnswers[item.id] === item.ans) correct++;
+            else wrong++;
+        }
+    });
+    document.getElementById("correctCount").innerText = correct;
+    document.getElementById("wrongCount").innerText = wrong;
+    document.getElementById("answeredCount").innerText = answered;
+}
+
+function resetQuiz() {
+    userAnswers = {};
+    renderQuiz();
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
